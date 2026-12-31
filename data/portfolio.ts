@@ -57,14 +57,17 @@ export interface EducationItem {
 export interface ProjectItem {
   id: string;
   title: string;
-  category: "HealthTech" | "Full Stack" | "Frontend";
+  category: "EdTech" | "HealthTech" | "Marketplace" | "FinTech & ERP";
   track: PortfolioTrack;
   tagline: string;
   description: string;
   architectureNotes: string[];
   tags: string[];
-  liveUrl: string;
-  githubUrl: string;
+  scale?: string;
+  liveUrl?: string;
+  distributionLabel?: string;
+  githubUrl?: string;
+  isPrivateRepo?: boolean;
   featured?: boolean;
 }
 
@@ -200,39 +203,39 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
   },
   {
     id: "fullstack-dev",
-    title: "Full-Stack Software Developer",
-    company: "Freelance & HealthTech Product Engineering",
-    location: "Remote",
+    title: "Full-Stack & Systems Engineer",
+    company: "EdTech, HealthTech, FinTech & Edge Platforms",
+    location: "Nairobi, Kenya (Remote)",
     period: "2024 – Present",
-    type: "Freelance / Consulting",
+    type: "Full-Stack & Consulting",
     track: "tech",
     summary:
-      "Design and ship production web applications with Next.js, React, TypeScript, Django REST Framework, and PostgreSQL.",
+      "Engineer production modular monoliths, institutional ERPs, M-Pesa/Paystack commerce workflows, and Cloudflare Workers / mobile systems.",
     highlights: [
-      "Architected AfyaConnect patient-provider healthcare platform",
-      "Built full-stack React/Next.js + Django REST + PostgreSQL apps",
-      "Applied AI prompting & document automation to clinical/academic workflows",
+      "Built Academic Planner ERP (348 SQL migrations, 121 APIs) & APA~MS (174 APIs)",
+      "Shipped BrightPath TVET Hub, TaniAfrika Marketplace & HEMS on Cloudflare Workers",
+      "Built ZuriHealth (mamaTOTO) React Native/Expo maternal & child health app",
     ],
     achievements: [
-      "Built responsive, accessible web applications using React, Next.js App Router, TypeScript, and Tailwind CSS",
-      "Designed RESTful APIs and relational schemas with Python, Django REST Framework, and PostgreSQL",
-      "Created AfyaConnect connecting patients with medical providers via real-time consultations and scheduling",
-      "Built automated PDF generation pipelines and AI-assisted healthcare/education tools",
+      "Engineered modular monolith ERPs and multi-role institutional platforms using Next.js 16, TypeScript, PostgreSQL/Supabase, RLS, and transactional RPCs",
+      "Integrated Paystack subaccount splits, M-Pesa Daraja STK/B2C callbacks, escrow workflows, and double-entry financial ledgers",
+      "Deployed production edge web systems on Cloudflare Workers (@opennextjs/cloudflare) and Vercel alongside React Native / Expo mobile apps",
+      "Built automated QR-verified PDF/DOCX/XLSX pipelines and domain-grounded AI workflows with Claude, Gemini, and Groq",
     ],
     skills: [
-      "React",
-      "Next.js",
+      "Next.js 16",
       "TypeScript",
-      "Django REST Framework",
-      "PostgreSQL",
-      "Tailwind CSS",
-      "REST APIs",
+      "React Native / Expo",
+      "PostgreSQL / Supabase",
+      "Cloudflare Workers",
+      "M-Pesa & Paystack",
+      "Python / Django",
       "AI Integration",
     ],
     metrics: [
-      { label: "Shipped Projects", value: "15+", note: "Web & API builds" },
-      { label: "Core Stack", value: "Next + Django", note: "TypeScript & Python" },
-      { label: "Focus", value: "HealthTech", note: "Clinical & EdTech UX" },
+      { label: "Production Systems", value: "7+", note: "Web, Edge & Mobile" },
+      { label: "SQL Migrations", value: "488+", note: "RLS & RPCs" },
+      { label: "API Handlers", value: "312+", note: "Next.js & Edge" },
     ],
   },
   {
@@ -395,72 +398,137 @@ export const EDUCATION: EducationItem[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: "afyaconnect",
-    title: "AfyaConnect",
+    id: "academic-planner",
+    title: "Academic Planner & Institutional ERP",
+    category: "EdTech",
+    track: "academic",
+    tagline: "Four-portal academic & clinical department ERP with constraint-based timetabling",
+    description:
+      "Modular-monolith institutional ERP spanning Admin, Staff, External Trainer, and Student portals with automated timetable scheduling, KNEC exam workflows, and strict biodata access gates.",
+    architectureNotes: [
+      "Constraint-based timetable generator, conflict detector, and room/cohort/unit allocation",
+      "Exam setting with question banks, past papers, KNEC booking, and missing-marks tracking",
+      "Automated PDF/DOCX/XLSX generation and parsing (@react-pdf/renderer, exceljs, docx, mammoth)",
+      "661 commits across 348 SQL migrations, 121 API routes, and 94 Vitest suites",
+    ],
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "Supabase", "Vitest"],
+    scale: "348 SQL migrations • 121 API routes • 94 test suites",
+    liveUrl: "https://academic-timetabler.vercel.app",
+    githubUrl: "https://github.com/Sozi-source/academic-timetabler",
+    featured: true,
+  },
+  {
+    id: "apa-ms",
+    title: "APA~MS — Attachment Placement & Assessment",
+    category: "EdTech",
+    track: "academic",
+    tagline: "End-to-end student industrial & clinical attachment platform on Cloudflare Workers",
+    description:
+      "Centralized attachment lifecycle system across Student, Field Trainer, Registrar, QA, and Admin workflows with QR-verifiable official letters and field assessment scoring.",
+    architectureNotes: [
+      "Generates PDF introduction, objectives, and placement letters with embedded QR verification (/verify/attachment)",
+      "Institution geocoding, Nakuru QA & registrar oversight dashboards, and generation locks",
+      "Mobile-first field trainer student lookup and clinical assessment mark entry",
+      "571 commits across 98 SQL migrations and 174 API route handlers",
+    ],
+    tags: ["Next.js", "TypeScript", "Cloudflare Workers", "Supabase", "QR/PDF"],
+    scale: "571 commits • 98 SQL migrations • 174 API routes",
+    liveUrl: "https://attachment-reports.clarix-apps.workers.dev/",
+    isPrivateRepo: true,
+    featured: true,
+  },
+  {
+    id: "brightpath",
+    title: "BrightPath TVET Hub",
+    category: "EdTech",
+    track: "tech",
+    tagline: "Multi-role EdTech marketplace, revision hub & KNEC project authoring studio",
+    description:
+      "EdTech marketplace and authoring studio deployed on Cloudflare Workers featuring Paystack trainer splits, M-Pesa Till checkout, and hybrid deterministic + AI document auditing.",
+    architectureNotes: [
+      "Paystack trainer subaccount revenue splits, HMAC-verified webhooks, and M-Pesa Till KES checkout",
+      "Separates deterministic financial math engines from Gemini & Groq document-audit reviews",
+      "Automated DOCX/PDF/SVG export pipeline (puppeteer-core, docxtemplater, resvg-wasm)",
+      "Next.js 16 proxy.ts session boundaries and private signed downloads",
+    ],
+    tags: ["Next.js 16", "Cloudflare Workers", "Paystack", "M-Pesa", "Gemini/Groq"],
+    scale: "374 commits • 32 SQL migrations • Live at tvethub.co.ke",
+    liveUrl: "https://www.tvethub.co.ke/",
+    githubUrl: "https://github.com/Sozi-source/brightpath",
+    featured: true,
+  },
+  {
+    id: "taniafrika",
+    title: "TaniAfrika — Logistics & Moving Marketplace",
+    category: "Marketplace",
+    track: "tech",
+    tagline: "Three-portal Kenyan logistics & escrow marketplace on Cloudflare Workers",
+    description:
+      "Client, Driver, and Admin moving & delivery marketplace featuring quote bidding, active dispatch tracking, M-Pesa escrow/B2C payouts, and a minor-unit financial ledger.",
+    architectureNotes: [
+      "9 Supabase Edge Functions handling M-Pesa STK/B2C/refund callbacks, escrow release, and durable outbox dispatch",
+      "53 PostgreSQL tables and 14 transactional RPCs with minor-unit integer ledger integrity",
+      "MFA authentication, Leaflet live mapping, and Recharts operational analytics",
+    ],
+    tags: ["Next.js", "Cloudflare Workers", "Supabase Edge Functions", "M-Pesa", "Leaflet"],
+    scale: "53 PostgreSQL tables • 14 RPCs • 9 Edge Functions",
+    liveUrl: "https://taniafrika.clarix-apps.workers.dev/",
+    githubUrl: "https://github.com/Tani-Afrika/TaniAfrika",
+    featured: true,
+  },
+  {
+    id: "zurihealth",
+    title: "ZuriHealth (mamaTOTO) — MCH Companion",
     category: "HealthTech",
     track: "healthtech",
-    tagline: "Patient-to-provider digital healthcare & consultation platform",
+    tagline: "Bilingual (EN/SW) React Native maternal & child health companion",
     description:
-      "A healthcare platform connecting patients with licensed medical providers, featuring smart appointment scheduling, provider matching, and real-time WebSocket consultations.",
+      "Mobile app for Kenyan mothers and CHWs grounded in WHO and Kenya MoH guidelines—combining WHO z-score growth charts, KEPI vaccine schedules, and AI nutrition guidance.",
     architectureNotes: [
-      "Django REST Framework API with PostgreSQL relational modeling for patients, clinicians, and appointments",
-      "Real-time consultation messaging powered by WebSockets",
-      "Responsive React client focused on accessible clinical workflows",
+      "WHO z-score child growth calculations with SVG charts and 23-dose Kenya KEPI immunization push reminders",
+      "Kenyan meal planning via Groq (LLaMA 3.3 70B) and culturally sensitive maternal chat via Anthropic Claude",
+      "Co-parent record linking, developmental milestone tracking, and PDF health report export",
     ],
-    tags: ["Django", "React", "PostgreSQL", "WebSockets"],
-    liveUrl: "https://afyaconnect-bm8i.vercel.app/",
-    githubUrl: "https://github.com/Sozi-source/afyaconnect",
+    tags: ["React Native", "Expo 55", "Zustand", "Supabase", "Claude & Groq"],
+    scale: "Android APK (Expo EAS) • Bilingual EN/Kiswahili",
+    distributionLabel: "Android APK (Expo EAS)",
+    isPrivateRepo: true,
     featured: true,
   },
   {
-    id: "eduka",
-    title: "E-Duka Commerce Platform",
-    category: "Full Stack",
+    id: "hems",
+    title: "HEMS — Haron Enterprise Management System",
+    category: "FinTech & ERP",
     track: "tech",
-    tagline: "Full-stack storefront with cart state, catalog filtering & checkout",
+    tagline: "Multi-business ERP & financial obligations ledger on Cloudflare Workers",
     description:
-      "End-to-end e-commerce web application with product discovery, persistent cart management, order workflows, and payment integration.",
+      "Enterprise resource planning and loan/obligations ledger built with Next.js App Router, Supabase RLS, M-Pesa Daraja integrations, SMS alerts, and encrypted backups.",
     architectureNotes: [
-      "Structured product catalog and order endpoints with Django & PostgreSQL",
-      "Predictable client state management using Redux",
-      "Responsive product grid and checkout UX",
+      "Multi-business financial ledger and repayment tracking enforced with Supabase Row-Level Security",
+      "M-Pesa Daraja payment hooks and automated SMS overdue reminder templates",
+      "AES-encrypted backup & restore pipelines and automated loan calculation unit tests",
     ],
-    tags: ["Django", "React", "PostgreSQL", "Redux"],
-    liveUrl: "https://e-duka-three.vercel.app/",
-    githubUrl: "https://github.com/Sozi-source/e-shop",
-    featured: true,
+    tags: ["Next.js", "TypeScript", "Supabase", "M-Pesa Daraja", "Cloudflare Workers"],
+    scale: "Cloudflare Workers • Encrypted Backups • SMS Workers",
+    liveUrl: "https://hems.clarix-apps.workers.dev",
+    githubUrl: "https://github.com/Sozi-source/hems",
   },
   {
-    id: "weather-app",
-    title: "Weather Forecast Studio",
-    category: "Frontend",
+    id: "openhand",
+    title: "Openhand (BomaPay) — Group Contributions",
+    category: "FinTech & ERP",
     track: "tech",
-    tagline: "Live conditions & 5-day meteorological outlook",
+    tagline: "Transparent group welfare & chama contributions backed by a double-entry ledger",
     description:
-      "Clean weather dashboard offering real-time conditions, 5-day forecasts, and instant city lookup powered by external weather APIs.",
+      "Community and family group contribution platform replacing opaque spreadsheets and unverified screenshots with an immutable double-entry PostgreSQL ledger.",
     architectureNotes: [
-      "Asynchronous API fetching with clean loading and error states",
-      "Tailwind CSS responsive layout tuned for mobile quick-checks",
+      "Immutable double-entry ledger service layer ensuring auditable contribution balances",
+      "Controlled organizer-published group transparency views for chamas, welfare, and medical funds",
+      "Built with Next.js 16 App Router, React 19, Tailwind CSS v4, and Supabase",
     ],
-    tags: ["React", "REST API", "Tailwind CSS"],
-    liveUrl: "https://weather-one-lilac-34.vercel.app/",
-    githubUrl: "https://github.com/Sozi-source/weather",
-  },
-  {
-    id: "hotel-booking",
-    title: "Stays & Hotel Booking",
-    category: "Frontend",
-    track: "tech",
-    tagline: "Property discovery, date range filtering & stay reviews",
-    description:
-      "Hospitality reservation interface featuring search filters, date selection, property detail views, and guest reviews.",
-    architectureNotes: [
-      "Context API state sharing across filter bars, calendars, and stay cards",
-      "Responsive grid and booking summary layout",
-    ],
-    tags: ["React", "Context API", "Tailwind CSS"],
-    liveUrl: "https://airbnb-clone-three-dusky.vercel.app/",
-    githubUrl: "https://github.com/Sozi-source/airbnb-clone",
+    tags: ["Next.js 16", "React 19", "Tailwind v4", "Supabase", "Double-Entry Ledger"],
+    scale: "Fintech Service Layer • Immutable Ledger",
+    githubUrl: "https://github.com/Sozi-source/boma",
   },
 ];
 
@@ -832,19 +900,20 @@ export const CREDENTIALS: CredentialItem[] = [
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: "tech-stack",
-    title: "Full-Stack Engineering",
+    title: "Full-Stack & Systems Engineering",
     track: "tech",
-    description: "Modern web interfaces, type-safe APIs, relational databases, and automation.",
+    description:
+      "Production modular monoliths, PostgreSQL/Supabase RLS & RPCs, edge runtimes, and payments.",
     items: [
-      "React & Next.js",
-      "TypeScript & JavaScript",
-      "Tailwind CSS",
-      "Python & Django",
-      "Django REST Framework",
-      "PostgreSQL & MongoDB",
-      "WebSockets & REST APIs",
-      "Git, Docker & Vercel",
-      "AI Workflow Integration",
+      "Next.js 16 & React 19",
+      "TypeScript & Python",
+      "React Native & Expo",
+      "PostgreSQL & Supabase (RLS/RPC)",
+      "Cloudflare Workers (OpenNext)",
+      "M-Pesa & Paystack APIs",
+      "Django & Node.js",
+      "PDF/DOCX Pipelines & Vitest",
+      "Claude, Gemini & Groq AI",
     ],
   },
   {

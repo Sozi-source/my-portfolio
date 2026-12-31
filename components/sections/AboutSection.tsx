@@ -7,7 +7,7 @@ import { PortraitGallery } from "./PortraitGallery";
 const HIGHLIGHTS = [
   "Scaled Imperial College's Nutrition Department from 50 to 200+ students while driving KNDI/CDACC compliance.",
   "Trained 700+ clinical nutrition students across classroom theory and Level 4 & 5 hospital rotations.",
-  "Designed and shipped full-stack platforms including AfyaConnect using Next.js, TypeScript, Django, and PostgreSQL.",
+  "Engineered production institutional & edge platforms including Academic Planner ERP, APA~MS, BrightPath TVET Hub, and TaniAfrika.",
   "Automated institutional workflows including PDF documentation and LMS-based blended education.",
 ];
 

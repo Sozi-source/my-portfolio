@@ -95,7 +95,7 @@ export const CV_PRESETS: CVPresetMeta[] = [
       density: "balanced",
       targetTitle: "Clinical Nutritionist & Full-Stack Software Developer",
       summary:
-        "Dual-specialist Clinical Nutritionist and Full-Stack Software Developer with 9+ years across clinical dietetics, academic leadership, and modern web engineering (React, Next.js, TypeScript, Django, PostgreSQL). Proven record scaling healthcare education programs by 300% and architecting digital health platforms such as AfyaConnect.",
+        "Dual-specialist Clinical Nutritionist and Full-Stack & Systems Engineer with 9+ years across clinical dietetics, academic leadership, and production software systems (Next.js, TypeScript, React Native, PostgreSQL/Supabase, Cloudflare Workers). Proven record scaling healthcare education programs by 300% and shipping institutional ERPs, M-Pesa/Paystack platforms, and ZuriHealth (mamaTOTO).",
       selectedExperienceIds: [
         "hod-imperial",
         "fullstack-dev",
@@ -103,7 +103,12 @@ export const CV_PRESETS: CVPresetMeta[] = [
         "clinician-gatundu",
       ],
       selectedEducationIds: ["pgde-ouk", "bsc-egerton", "se-alx"],
-      selectedProjectIds: ["afyaconnect", "eduka"],
+      selectedProjectIds: [
+        "academic-planner",
+        "apa-ms",
+        "brightpath",
+        "zurihealth",
+      ],
       selectedCredentialIds: [
         "bsc-degree",
         "kndi-license",
@@ -147,10 +152,13 @@ export const CV_PRESETS: CVPresetMeta[] = [
       selectedExperienceIds: ["fullstack-dev", "hod-imperial"],
       selectedEducationIds: ["se-alx", "bsc-egerton"],
       selectedProjectIds: [
-        "afyaconnect",
-        "eduka",
-        "weather-app",
-        "hotel-booking",
+        "academic-planner",
+        "apa-ms",
+        "brightpath",
+        "taniafrika",
+        "zurihealth",
+        "hems",
+        "openhand",
       ],
       selectedCredentialIds: [
         "alx-prodev",
