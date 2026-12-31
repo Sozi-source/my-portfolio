@@ -25,14 +25,14 @@ export default function CapabilitiesSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
-            Dual-Track Architecture
+            What I Deliver
           </p>
           <h2 className="mt-2 font-heading text-3xl font-bold text-slate-900 sm:text-4xl">
-            Clinical authority meets full-stack execution
+            Healthcare insight meets practical software
           </h2>
           <p className="mt-3 text-base text-slate-600">
-            Instead of treating healthcare and software engineering as separate careers,
-            I combine clinical rigor, academic systems leadership, and modern web engineering.
+            I combine clinical experience, academic leadership, and modern software
+            building to solve real operational problems clearly and reliably.
           </p>
         </div>
 

@@ -7,7 +7,7 @@ import { PortraitGallery } from "./PortraitGallery";
 const HIGHLIGHTS = [
   "Scaled Imperial College's Nutrition Department from 50 to 200+ students while driving KNDI/CDACC compliance.",
   "Trained 700+ clinical nutrition students across classroom theory and Level 4 & 5 hospital rotations.",
-  "Engineered production institutional & edge platforms including Academic Planner ERP, APA~MS, BrightPath TVET Hub, and TaniAfrika.",
+  "Built Academic Planner, APA~MS, BrightPath TVET Hub, and TaniAfrika to replace manual paperwork with reliable digital portals.",
   "Automated institutional workflows including PDF documentation and LMS-based blended education.",
 ];
 
@@ -28,14 +28,13 @@ export default function AboutSection() {
               About Wilfred
             </p>
             <h2 className="mt-2 font-heading text-3xl font-bold text-slate-900 sm:text-4xl">
-              From hospital wards &amp; lecture halls to production web architecture
+              From hospital wards &amp; lecture halls to helpful software
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
-              My career began in clinical dietetics at Gatundu Level 5 Hospital before
-              expanding into higher education leadership and modern software
-              engineering. That path gives me firsthand insight into the operational
-              bottlenecks clinicians, educators, and organizations face—and the technical
-              range to build clean digital products that solve them.
+              My career began in clinical nutrition at Gatundu Level 5 Hospital before
+              growing into college department leadership and software building. That
+              background lets me understand everyday challenges in clinics, schools, and
+              businesses—and build straightforward digital tools that solve them.
             </p>
 
             <ul className="mt-6 space-y-3">

@@ -257,12 +257,12 @@ export default function CredentialsSection() {
                           </p>
                         ) : null}
 
-                        <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                        <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-slate-600">
                           {cred.description}
                         </p>
 
                         <div className="mt-3 flex flex-wrap gap-1.5">
-                          {cred.skills.map((skill) => (
+                          {cred.skills.slice(0, 3).map((skill) => (
                             <span
                               key={skill}
                               className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600"
