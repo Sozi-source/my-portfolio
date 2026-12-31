@@ -1,25 +1,28 @@
-// app/page.tsx
-"use client";
-
 import React from "react";
 import Header from "@/components/common/Header";
-import HomeSection from "@/components/sections/HomeSection";
+import Footer from "@/components/common/Footer";
+import HeroSection from "@/components/sections/HeroSection";
+import CapabilitiesSection from "@/components/sections/CapabilitiesSection";
 import AboutSection from "@/components/sections/AboutSection";
+import ProjectsSection from "@/components/sections/ProjectsSection";
 import ExperienceSection from "@/components/sections/ExperienceSection";
-import ProjectsSection from "@/components/sections/ProjectSection"
+import CredentialsSection from "@/components/sections/CredentialsSection";
 import ContactSection from "@/components/sections/ContactSection";
 
-const HomePage: React.FC = () => {
+export default function HomePage() {
   return (
-    <div className="scroll-smooth bg-white text-gray-900 font-sans">
+    <div className="min-h-screen flex flex-col bg-[#fcfcfd] text-slate-900">
       <Header />
-      <HomeSection />
-      <AboutSection />
-      <ExperienceSection /> 
-      <ProjectsSection />  
-      <ContactSection />
+      <main id="main-content" className="flex-1">
+        <HeroSection />
+        <CapabilitiesSection />
+        <AboutSection />
+        <ProjectsSection />
+        <ExperienceSection />
+        <CredentialsSection />
+        <ContactSection />
+      </main>
+      <Footer />
     </div>
   );
-};
-
-export default HomePage;
+}
