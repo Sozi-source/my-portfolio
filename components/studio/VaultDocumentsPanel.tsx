@@ -11,7 +11,6 @@ import {
   FileText,
   Printer,
   Search,
-  ShieldCheck,
 } from "lucide-react";
 import { ModalDialog } from "@/components/common/ModalDialog";
 import {
@@ -42,12 +41,6 @@ const CATEGORY_TABS = [
   { id: "cpd", label: "CPD & Conferences" },
   { id: "cv", label: "CV Archives" },
 ] as const;
-
-function formatBytes(bytes: number): string {
-  if (bytes <= 0) return "0 KB";
-  if (bytes < 1024) return `${bytes} B`;
-  return `${(bytes / 1024).toFixed(1)} KB`;
-}
 
 function toPdfFilename(downloadName: string): string {
   return downloadName.replace(/\.[^.]+$/, "") + ".pdf";
@@ -153,16 +146,11 @@ export function VaultDocumentsPanel() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-teal-700">
-            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-            <span>Protected Private Vault ({docs.length} Documents)</span>
-          </div>
-          <h2 className="mt-1 font-heading text-2xl font-bold text-slate-900">
-            Original Documents &amp; Certificates
+          <h2 className="font-heading text-2xl font-bold text-slate-900">
+            Documents
           </h2>
-          <p className="text-sm text-slate-600">
-            Download any certificate as a PDF, export all credentials in one merged
-            PDF, or retrieve raw original files.
+          <p className="mt-0.5 text-sm text-slate-600">
+            Certificates, training records, and CV archives.
           </p>
         </div>
 
@@ -175,7 +163,7 @@ export function VaultDocumentsPanel() {
           >
             <FileText className="h-4 w-4" aria-hidden="true" />
             <span>
-              {mergingAll ? "Building Merged PDF..." : "Download All as PDF"}
+              {mergingAll ? "Preparing PDF..." : "Export All PDF"}
             </span>
           </button>
 
@@ -185,7 +173,7 @@ export function VaultDocumentsPanel() {
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 shadow-2xs transition-colors hover:bg-slate-50"
           >
             <Archive className="h-4 w-4" aria-hidden="true" />
-            <span>Originals (.zip)</span>
+            <span>Download ZIP</span>
           </a>
         </div>
       </div>
@@ -268,9 +256,8 @@ export function VaultDocumentsPanel() {
                         <FileImage className="h-5 w-5" aria-hidden="true" />
                       )}
                     </span>
-                    <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-slate-600">
-                      {isNativePdf ? "PDF • " : ""}
-                      {formatBytes(doc.sizeBytes)}
+                    <span className="text-[11px] font-medium text-slate-500">
+                      {doc.date}
                     </span>
                   </div>
 
@@ -278,13 +265,8 @@ export function VaultDocumentsPanel() {
                     {doc.title}
                   </h3>
                   <p className="mt-1 text-xs font-medium text-teal-700">
-                    {doc.issuer} • {doc.date}
+                    {doc.issuer}
                   </p>
-                  {doc.credentialId ? (
-                    <p className="mt-1.5 font-mono text-[11px] text-slate-500">
-                      ID: {doc.credentialId}
-                    </p>
-                  ) : null}
                 </div>
 
                 <div className="mt-4 flex flex-wrap gap-2 border-t border-slate-100 pt-3">
@@ -322,10 +304,10 @@ export function VaultDocumentsPanel() {
                         href={`/api/vault/documents/${doc.id}?download=1`}
                         download={doc.downloadName}
                         className="inline-flex items-center justify-center gap-1 rounded-lg bg-slate-900 px-2.5 py-2 text-xs font-semibold text-white hover:bg-slate-700"
-                        title={`Download original (${doc.downloadName})`}
+                        title={`Download ${doc.downloadName}`}
                       >
                         <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Raw</span>
+                        <span>File</span>
                       </a>
                     </>
                   ) : (
@@ -371,7 +353,7 @@ export function VaultDocumentsPanel() {
                   className="inline-flex items-center gap-1.5 rounded-lg bg-teal-600 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-700"
                 >
                   <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Download Original PDF</span>
+                  <span>Download PDF</span>
                 </a>
               ) : (
                 <>
@@ -383,7 +365,7 @@ export function VaultDocumentsPanel() {
                   >
                     <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>
-                      {busyId === previewDoc.id ? "Creating PDF..." : "Download as PDF"}
+                      {busyId === previewDoc.id ? "Creating PDF..." : "Download PDF"}
                     </span>
                   </button>
                   <a
@@ -392,7 +374,7 @@ export function VaultDocumentsPanel() {
                     className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
                   >
                     <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Download Original</span>
+                    <span>Download File</span>
                   </a>
                 </>
               )}

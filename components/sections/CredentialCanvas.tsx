@@ -23,7 +23,7 @@ export function CredentialCanvas({ credential }: CredentialCanvasProps) {
       if (!credential.vaultDocId) {
         if (!cancelled) {
           setStatus("error");
-          setErrorText("Document preview is not configured.");
+          setErrorText("Document preview is unavailable.");
         }
         return;
       }
@@ -133,7 +133,7 @@ export function CredentialCanvas({ credential }: CredentialCanvasProps) {
         if (!cancelled) {
           setStatus("error");
           setErrorText(
-            err instanceof Error ? err.message : "Unable to render certificate."
+            err instanceof Error ? err.message : "Unable to load certificate."
           );
         }
       }
@@ -156,7 +156,7 @@ export function CredentialCanvas({ credential }: CredentialCanvasProps) {
       {status === "loading" ? (
         <div className="flex min-h-[260px] flex-col items-center justify-center gap-2 text-xs font-medium text-slate-500">
           <Loader2 className="h-5 w-5 animate-spin text-teal-600" aria-hidden="true" />
-          <span>Rendering clear view-only certificate...</span>
+          <span>Loading certificate...</span>
         </div>
       ) : null}
 

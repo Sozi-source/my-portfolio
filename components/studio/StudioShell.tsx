@@ -85,11 +85,10 @@ export function StudioShell({
             </div>
 
             <h1 className="mt-5 font-heading text-2xl font-bold text-slate-900">
-              Owner Vault &amp; CV Studio
+              Owner Studio
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              Enter your owner passcode to retrieve original certificates, download
-              protected documents, and generate tailored CVs.
+              Sign in with your passcode to manage documents and build tailored CVs.
             </p>
 
             {!configured ? (
@@ -178,14 +177,14 @@ export function StudioShell({
             </Link>
             <div className="h-4 w-px bg-slate-200" aria-hidden="true" />
             <h1 className="font-heading text-lg font-bold text-slate-900">
-              Wilfred Osozi — Owner Studio
+              Wilfred Osozi — Studio
             </h1>
           </div>
 
           <div className="flex items-center gap-2">
             <div
               role="tablist"
-              aria-label="Owner studio sections"
+              aria-label="Studio sections"
               className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1"
             >
               <button
@@ -200,7 +199,7 @@ export function StudioShell({
                 }`}
               >
                 <FolderLock className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Document Vault</span>
+                <span>Documents</span>
               </button>
               <button
                 type="button"

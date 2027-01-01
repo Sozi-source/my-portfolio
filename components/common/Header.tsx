@@ -63,14 +63,14 @@ export default function Header() {
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-teal-300 hover:text-teal-700"
           >
             <FileText className="h-4 w-4" aria-hidden="true" />
-            <span>Public CV</span>
+            <span>CV</span>
           </Link>
           <Link
             href="/studio"
             className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-teal-700"
           >
             <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Owner Studio</span>
+            <span>Studio</span>
           </Link>
         </div>
 
@@ -113,7 +113,7 @@ export default function Header() {
                 className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-medium text-slate-700"
               >
                 <FileText className="h-4 w-4" aria-hidden="true" />
-                <span>Public CV</span>
+                <span>CV</span>
               </Link>
               <Link
                 href="/studio"
@@ -121,7 +121,7 @@ export default function Header() {
                 className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2.5 text-sm font-medium text-white"
               >
                 <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Owner Studio</span>
+                <span>Studio</span>
               </Link>
             </div>
           </nav>

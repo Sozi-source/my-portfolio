@@ -67,7 +67,7 @@ export default function HeroSection() {
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-5 py-3 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-200"
               >
                 <FileText className="h-4 w-4 text-slate-700" aria-hidden="true" />
-                <span>Public Summary CV</span>
+                <span>Summary CV</span>
               </Link>
             </div>
 

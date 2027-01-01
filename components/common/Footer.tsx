@@ -111,30 +111,28 @@ export default function Footer() {
 
           <div>
             <h2 className="font-body text-xs font-semibold uppercase tracking-wider text-slate-400">
-              CV &amp; Protected Vault
+              Quick Access
             </h2>
-            <div className="mt-4 rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-              <p className="text-xs leading-relaxed text-slate-400">
-                Raw certificates and printable CVs are protected in the Owner Vault.
-                Public visitors can view the web summary CV.
-              </p>
-              <div className="mt-3 flex flex-col gap-2">
+            <ul className="mt-4 space-y-2.5 text-sm">
+              <li>
                 <Link
                   href="/cv"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-medium text-white transition-colors hover:border-teal-500"
+                  className="inline-flex items-center gap-2 hover:text-teal-400"
                 >
-                  <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>View Public Summary CV</span>
+                  <FileText className="h-4 w-4 text-teal-400" aria-hidden="true" />
+                  <span>Summary CV</span>
                 </Link>
+              </li>
+              <li>
                 <Link
                   href="/studio"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-teal-600 px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-teal-500"
+                  className="inline-flex items-center gap-2 hover:text-teal-400"
                 >
-                  <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Owner Vault &amp; CV Studio</span>
+                  <Lock className="h-4 w-4 text-teal-400" aria-hidden="true" />
+                  <span>Owner Studio</span>
                 </Link>
-              </div>
-            </div>
+              </li>
+            </ul>
           </div>
         </div>
 

@@ -6,7 +6,7 @@ import { StudioShell } from "@/components/studio/StudioShell";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Owner Vault & CV Studio",
+  title: "Owner Studio",
   robots: {
     index: false,
     follow: false,

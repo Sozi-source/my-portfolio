@@ -92,7 +92,6 @@ export interface CredentialItem {
   skills: string[];
   credentialId?: string;
   featured?: boolean;
-  previewImagePath?: string;
   vaultDocId?: string;
 }
 
@@ -156,7 +155,7 @@ export const PROFILE: ProfileData = {
       detail: "Grew department enrollment from 50 to 200+ students",
     },
     {
-      value: "24+",
+      value: "25+",
       label: "Verified Credentials",
       detail: "KNDI, BSc, PGDE (OUK), UNESCO IICBA, TVET & ALX",
     },
@@ -542,7 +541,6 @@ export const CREDENTIALS: CredentialItem[] = [
     skills: ["Clinical Nutrition", "Community Health", "Food Science"],
     credentialId: "B44092",
     featured: true,
-    previewImagePath: "/assets/previews/certificates/degree-cert.webp",
     vaultDocId: "cert-degree",
   },
   {
@@ -558,7 +556,6 @@ export const CREDENTIALS: CredentialItem[] = [
     skills: ["Medical Nutrition Therapy", "Patient Care", "Diet Planning"],
     credentialId: "KNDI/LIC/RG6975",
     featured: true,
-    previewImagePath: "/assets/previews/certificates/licence.webp",
     vaultDocId: "cert-licence",
   },
   {
@@ -574,7 +571,6 @@ export const CREDENTIALS: CredentialItem[] = [
     skills: ["Professional Registration", "Nutrition Practice", "Dietetics"],
     credentialId: "G/1919/17",
     featured: true,
-    previewImagePath: "/assets/previews/certificates/kndi-reg.webp",
     vaultDocId: "cert-kndi-reg",
   },
   {
@@ -589,7 +585,6 @@ export const CREDENTIALS: CredentialItem[] = [
       "Specialized training in infant feeding, complementary nutrition, and pediatric gut health.",
     skills: ["Pediatric Assessment", "Complementary Feeding", "Gut Health"],
     credentialId: "KNDI/PED/2024/13579",
-    previewImagePath: "/assets/previews/certificates/kndi-pediatric.webp",
     vaultDocId: "cert-kndi-pediatric",
   },
   {
@@ -750,7 +745,6 @@ export const CREDENTIALS: CredentialItem[] = [
       "Certified assessor and trainer in Competency-Based Assessment for technical colleges.",
     skills: ["CBA", "Curriculum Development", "Assessment Design"],
     credentialId: "TVET/CBA/2020/67890",
-    previewImagePath: "/assets/previews/certificates/cbet-training.webp",
     vaultDocId: "cert-cbet",
   },
   {
@@ -765,7 +759,6 @@ export const CREDENTIALS: CredentialItem[] = [
       "Instructional design and digital e-learning materials for blended training.",
     skills: ["Instructional Design", "Digital Content", "E-Learning"],
     credentialId: "TVET/DIG/2021/09876",
-    previewImagePath: "/assets/previews/certificates/tvet-digital.webp",
     vaultDocId: "cert-tvet-digital",
   },
   {
@@ -781,7 +774,6 @@ export const CREDENTIALS: CredentialItem[] = [
     skills: ["React", "Next.js", "TypeScript"],
     credentialId: "ALX/PRO/2025/77889",
     featured: true,
-    previewImagePath: "/assets/previews/certificates/alx-prodev.webp",
     vaultDocId: "cert-alx-prodev",
   },
   {
@@ -796,7 +788,6 @@ export const CREDENTIALS: CredentialItem[] = [
       "Modern responsive websites built with clean HTML, CSS, and JavaScript.",
     skills: ["HTML/CSS", "JavaScript", "Responsive Design"],
     credentialId: "ALX/FE/2025/44556",
-    previewImagePath: "/assets/previews/certificates/alx-frontend.webp",
     vaultDocId: "cert-alx-frontend",
   },
   {
@@ -811,7 +802,6 @@ export const CREDENTIALS: CredentialItem[] = [
       "Practical AI workflows, prompting, and productivity tools for modern teams.",
     skills: ["AI Fundamentals", "Prompt Engineering", "AI Tools"],
     credentialId: "ALX/AI/2025/11223",
-    previewImagePath: "/assets/previews/certificates/alx-ai.webp",
     vaultDocId: "cert-alx-ai",
   },
   {
@@ -826,7 +816,6 @@ export const CREDENTIALS: CredentialItem[] = [
       "Communication, problem-solving, and remote teamwork for digital organizations.",
     skills: ["Digital Literacy", "Communication", "Remote Collaboration"],
     credentialId: "ALX/PD/2024/24680",
-    previewImagePath: "/assets/previews/certificates/alx-professional.webp",
     vaultDocId: "cert-alx-professional",
   },
   {
@@ -840,7 +829,6 @@ export const CREDENTIALS: CredentialItem[] = [
     description:
       "International conference on African healthcare innovation and nutrition policy.",
     skills: ["Global Health", "Health Policy", "Healthcare Innovation"],
-    previewImagePath: "/assets/previews/professional/ahaic-2021.webp",
     vaultDocId: "prof-ahaic",
   },
   {
@@ -854,7 +842,6 @@ export const CREDENTIALS: CredentialItem[] = [
     description:
       "Scientific congress on early-life nutrition and pediatric health outcomes.",
     skills: ["Early Life Nutrition", "Pediatric Science", "Clinical Research"],
-    previewImagePath: "/assets/previews/professional/nutricia-congress.webp",
     vaultDocId: "prof-nutricia",
   },
   {
@@ -868,7 +855,6 @@ export const CREDENTIALS: CredentialItem[] = [
     description:
       "Clinical nutrition screening and patient feeding support before and after surgery.",
     skills: ["Peri-operative Care", "Clinical Nutrition", "Patient Support"],
-    previewImagePath: "/assets/previews/professional/perioperative-cpd.webp",
     vaultDocId: "prof-perioperative",
   },
   {
@@ -883,7 +869,6 @@ export const CREDENTIALS: CredentialItem[] = [
       "Workshop on statutory regulations, ethics, and clinical governance in Kenya.",
     skills: ["Healthcare Law", "Professional Ethics", "Clinical Governance"],
     credentialId: "SN:0223",
-    previewImagePath: "/assets/previews/professional/kndi-workshop.webp",
     vaultDocId: "prof-kndi-workshop",
   },
   {
@@ -897,7 +882,6 @@ export const CREDENTIALS: CredentialItem[] = [
     description:
       "Clinical training on infection prevention and nutrition support during COVID-19.",
     skills: ["Infectious Disease Nutrition", "Public Health", "Clinical Protocols"],
-    previewImagePath: "/assets/previews/professional/covid.webp",
     vaultDocId: "prof-covid",
   },
 ];

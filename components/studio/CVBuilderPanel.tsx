@@ -10,7 +10,6 @@ import {
   Printer,
   RotateCcw,
   Save,
-  Sparkles,
 } from "lucide-react";
 import { generateCVPdfBytes, triggerBlobDownload } from "@/lib/pdf-export";
 import {
@@ -148,16 +147,11 @@ export function CVBuilderPanel() {
       {/* Top Export & Preset Action Bar */}
       <div className="no-print flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700">
-            <Sparkles className="h-4 w-4" aria-hidden="true" />
-            <span>Multi-Role CV Generator</span>
-          </div>
-          <h2 className="mt-1 font-heading text-2xl font-bold text-slate-900">
-            Tailored CV Studio
+          <h2 className="font-heading text-2xl font-bold text-slate-900">
+            CV Builder
           </h2>
-          <p className="text-sm text-slate-600">
-            Switch role presets, toggle individual experiences or referees, pick a layout,
-            and print directly to a clean A4 PDF.
+          <p className="mt-0.5 text-sm text-slate-600">
+            Select a role preset, customize sections, and export to PDF.
           </p>
         </div>
 

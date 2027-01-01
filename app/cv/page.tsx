@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Lock, Mail, MapPin, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Mail, MapPin, ShieldCheck } from "lucide-react";
 import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
 import {
@@ -14,9 +14,9 @@ import {
 } from "@/data/portfolio";
 
 export const metadata: Metadata = {
-  title: "Public Summary CV",
+  title: "Summary CV",
   description:
-    "Public web summary curriculum vitae for Wilfred Osozi — Clinical Nutritionist, TVET Leader, and Full-Stack Software Developer.",
+    "Curriculum vitae summary for Wilfred Osozi — Clinical Nutritionist, TVET Leader, and Full-Stack Software Developer.",
 };
 
 export default function PublicCVPage() {
@@ -37,17 +37,10 @@ export default function PublicCVPage() {
             <div className="flex flex-wrap items-center gap-2.5">
               <Link
                 href="/#contact"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:border-teal-400"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-teal-600 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-700"
               >
-                <Mail className="h-3.5 w-3.5 text-teal-600" aria-hidden="true" />
-                <span>Request Full PDF</span>
-              </Link>
-              <Link
-                href="/studio"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-teal-700"
-              >
-                <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Owner CV Studio</span>
+                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Request Full Copy</span>
               </Link>
             </div>
           </div>
@@ -179,13 +172,12 @@ export default function PublicCVPage() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
-                Full tailored PDF CVs, referee details, and original certificate files are
-                protected. Use the{" "}
+              <p className="mt-5 text-xs text-slate-500">
+                Referees and official documents are available on request via the{" "}
                 <Link href="/#contact" className="font-semibold text-teal-700 underline">
                   contact form
-                </Link>{" "}
-                to request an official copy.
+                </Link>
+                .
               </p>
             </section>
           </article>
