@@ -386,17 +386,17 @@ export function VaultDocumentsPanel() {
                 ref={iframeRef}
                 src={`/api/vault/documents/${previewDoc.id}`}
                 title={previewDoc.title}
-                className="h-[68vh] w-full rounded-xl border border-slate-200 bg-white"
+                className="h-[72dvh] w-full rounded-xl border border-slate-200 bg-white"
               />
             ) : (
-              <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
+              <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-100 p-1 sm:p-2">
                 <Image
                   src={`/api/vault/documents/${previewDoc.id}`}
                   alt={previewDoc.title}
                   width={1200}
                   height={900}
                   unoptimized
-                  className="mx-auto max-h-[68vh] w-auto object-contain"
+                  className="block h-auto w-full rounded-lg"
                 />
               </div>
             )}

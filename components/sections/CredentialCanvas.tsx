@@ -9,6 +9,7 @@ interface CredentialCanvasProps {
 }
 
 export function CredentialCanvas({ credential }: CredentialCanvasProps) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [errorText, setErrorText] = useState<string>("");
@@ -68,7 +69,8 @@ export function CredentialCanvas({ credential }: CredentialCanvasProps) {
             if (cancelled) break;
 
             const baseViewport = page.getViewport({ scale: 1 });
-            const targetCssWidth = Math.min(820, container.clientWidth || 780);
+            const availableWidth = wrapperRef.current?.clientWidth || 780;
+            const targetCssWidth = Math.max(480, Math.min(920, availableWidth));
             const scale = (targetCssWidth / baseViewport.width) * dpr;
             const viewport = page.getViewport({ scale });
 
@@ -77,8 +79,9 @@ export function CredentialCanvas({ credential }: CredentialCanvasProps) {
             canvas.height = Math.floor(viewport.height);
             canvas.style.width = "100%";
             canvas.style.height = "auto";
+            canvas.style.aspectRatio = `${canvas.width} / ${canvas.height}`;
             canvas.className =
-              "pointer-events-none select-none rounded-lg bg-white shadow-xs";
+              "pointer-events-none block w-full select-none rounded-lg bg-white shadow-xs";
             canvas.setAttribute(
               "aria-label",
               `${credential.name} page ${pageNum}`
@@ -109,8 +112,9 @@ export function CredentialCanvas({ credential }: CredentialCanvasProps) {
           canvas.height = bitmap.height;
           canvas.style.width = "100%";
           canvas.style.height = "auto";
+          canvas.style.aspectRatio = `${bitmap.width} / ${bitmap.height}`;
           canvas.className =
-            "pointer-events-none select-none rounded-lg bg-white shadow-xs mx-auto max-h-[65vh] object-contain";
+            "pointer-events-none block w-full select-none rounded-lg bg-white shadow-xs";
           canvas.setAttribute("aria-label", credential.name);
 
           const ctx = canvas.getContext("2d");
@@ -149,7 +153,8 @@ export function CredentialCanvas({ credential }: CredentialCanvasProps) {
 
   return (
     <div
-      className="protected-preview relative overflow-hidden rounded-xl border border-slate-200 bg-slate-100 p-3"
+      ref={wrapperRef}
+      className="protected-preview relative overflow-hidden rounded-xl border border-slate-200 bg-slate-100 p-1 sm:p-2"
       onContextMenu={(e) => e.preventDefault()}
       onDragStart={(e) => e.preventDefault()}
     >

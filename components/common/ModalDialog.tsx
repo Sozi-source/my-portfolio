@@ -70,15 +70,15 @@ export function ModalDialog({
         }
         pressedOutsideRef.current = false;
       }}
-      className={`m-auto w-[calc(100%-2rem)] ${maxWidthClass} rounded-2xl border border-slate-200 bg-white p-0 text-slate-900 shadow-2xl open:flex open:flex-col max-h-[88vh]`}
+      className={`m-auto w-[calc(100%-0.75rem)] sm:w-[calc(100%-2rem)] ${maxWidthClass} rounded-2xl border border-slate-200 bg-white p-0 text-slate-900 shadow-2xl open:flex open:flex-col max-h-[92dvh] sm:max-h-[90dvh]`}
     >
-      <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-6 py-4">
-        <div>
-          <h1 id={titleId} className="font-heading text-xl font-bold text-slate-900">
+      <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-4 py-3 sm:gap-4 sm:px-6 sm:py-4">
+        <div className="min-w-0">
+          <h1 id={titleId} className="font-heading text-base font-bold text-slate-900 sm:text-xl">
             {title}
           </h1>
           {subtitle ? (
-            <p className="mt-0.5 text-sm text-slate-500">{subtitle}</p>
+            <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">{subtitle}</p>
           ) : null}
         </div>
         <button
@@ -90,7 +90,7 @@ export function ModalDialog({
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
-      <div className="overflow-y-auto px-6 py-5">{children}</div>
+      <div className="overflow-y-auto px-2.5 py-3 sm:px-6 sm:py-5">{children}</div>
     </dialog>
   );
 }
