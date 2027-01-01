@@ -116,9 +116,11 @@ export default function PublicCVPage() {
                     <h3 className="font-body text-xs font-bold text-slate-900">
                       {group.title}
                     </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                      {group.items.join(" • ")}
-                    </p>
+                    <ul className="mt-2 list-disc space-y-1 pl-4 text-xs leading-relaxed text-slate-600">
+                      {group.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
                   </div>
                 ))}
               </div>

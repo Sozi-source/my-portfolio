@@ -103,9 +103,11 @@ export function CVPreviewSheet({ config }: CVPreviewSheetProps) {
                     <div className="text-[11px] font-semibold text-white">
                       {grp.title}
                     </div>
-                    <p className="mt-1 text-[11px] leading-relaxed text-slate-300">
-                      {grp.items.join(" • ")}
-                    </p>
+                    <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[11px] leading-relaxed text-slate-300">
+                      {grp.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
                   </div>
                 ))}
               </div>
@@ -349,7 +351,11 @@ export function CVPreviewSheet({ config }: CVPreviewSheetProps) {
                 {skillGroups.map((grp) => (
                   <div key={grp.id}>
                     <div className="text-[11px] font-bold text-slate-900">{grp.title}</div>
-                    <div className="text-[11.5px] text-slate-600">{grp.items.join(" • ")}</div>
+                    <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[11.5px] text-slate-600">
+                      {grp.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
                   </div>
                 ))}
               </div>
@@ -497,11 +503,15 @@ export function CVPreviewSheet({ config }: CVPreviewSheetProps) {
           >
             Technical &amp; Clinical Competencies
           </h2>
-          <div className="mt-2.5 space-y-2">
+          <div className="mt-2.5 grid gap-4 sm:grid-cols-3">
             {skillGroups.map((grp) => (
               <div key={grp.id}>
-                <span className="font-bold text-slate-900">{grp.title}: </span>
-                <span className="text-slate-700">{grp.items.join(", ")}</span>
+                <div className="font-bold text-slate-900">{grp.title}</div>
+                <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[11.5px] text-slate-700">
+                  {grp.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>

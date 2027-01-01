@@ -447,7 +447,7 @@ export function generateStandaloneCVHtml(config: CVDocumentConfig): string {
         .map(
           (grp) => `<div class="entry">
             <div class="entry-sub" style="color:#0f172a;font-weight:600;">${escapeHtml(grp.title)}</div>
-            <div>${grp.items.map((item) => `<span class="pill">${escapeHtml(item)}</span>`).join("")}</div>
+            <ul>${grp.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
           </div>`
         )
         .join("")}

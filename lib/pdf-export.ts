@@ -406,7 +406,11 @@ export async function generateCVPdfBytes(
   if (skillGroups.length > 0) {
     drawSectionHeading("Core Competencies");
     for (const grp of skillGroups) {
-      drawParagraph(`${grp.title}: ${grp.items.join(", ")}`, { afterGap: 3 });
+      drawParagraph(grp.title, { font: fontBold, afterGap: 1 });
+      for (const item of grp.items) {
+        drawParagraph(`- ${item}`, { indent: 10 });
+      }
+      cursorY -= 3;
     }
   }
 
