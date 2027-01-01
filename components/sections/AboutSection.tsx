@@ -34,9 +34,8 @@ export default function AboutSection() {
               I am a Clinical Nutritionist, TVET Educator, and Full-Stack Software
               Developer focused on building digital products that improve healthcare
               access, education, and organizational workflows. With over 9 years across
-              hospital care at Gatundu Level 5 Hospital and higher-education leadership,
-              I bring firsthand clinical and teaching insight to every application I
-              design.
+              clinical hospital care and higher-education leadership, I bring firsthand
+              clinical and teaching insight to every application I design.
             </p>
             <p className="mt-3 text-base leading-relaxed text-slate-600">
               That intersection of clinical nutrition and software engineering is where
