@@ -97,12 +97,12 @@ export default function ContactSection() {
       setErrors({});
       setStatusMessage({
         type: "success",
-        text: "Thank you — your inquiry has been received. I typically respond within 24 hours.",
+        text: "Message sent — I typically respond within 24 hours.",
       });
     } catch {
       setStatusMessage({
         type: "error",
-        text: "Network error while sending your message. Please email me directly.",
+        text: "Network error while sending. Please email me directly.",
       });
     } finally {
       setSubmitting(false);
@@ -110,40 +110,40 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="bg-white py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12">
+    <section id="contact" className="bg-white py-14 sm:py-16">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-start gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
-              Get In Touch
+              Contact
             </p>
             <h2
               id={headingId}
-              className="mt-2 font-heading text-3xl font-bold text-slate-900 sm:text-4xl"
+              className="mt-1.5 font-heading text-2xl font-bold text-slate-900 sm:text-3xl"
             >
-              Let&apos;s build or collaborate
+              Get in touch
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-slate-600">
-              Open to full-stack engineering roles, digital health consulting,
-              academic curriculum leadership, and clinical nutrition partnerships.
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              Open to software roles, clinical nutrition partnerships, and academic
+              consulting.
             </p>
 
-            <div className="mt-8 space-y-4 rounded-2xl border border-slate-200 bg-[#f8fafc] p-6">
-              <div className="flex items-center gap-3 text-sm text-slate-700">
+            <div className="mt-5 space-y-3 rounded-xl border border-slate-200 bg-[#f8fafc] p-4 text-sm text-slate-700">
+              <div className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 text-teal-600" aria-hidden="true" />
                 <a href={`mailto:${PROFILE.email}`} className="font-medium hover:text-teal-700">
                   {PROFILE.email}
                 </a>
               </div>
-              <div className="flex items-center gap-3 text-sm text-slate-700">
+              <div className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 text-teal-600" aria-hidden="true" />
                 <a href="tel:+254711390861" className="font-medium hover:text-teal-700">
                   {PROFILE.phone}
                 </a>
               </div>
-              <div className="flex items-center gap-3 text-sm text-slate-700">
+              <div className="flex items-center gap-2.5">
                 <MapPin className="h-4 w-4 text-teal-600" aria-hidden="true" />
-                <span>{PROFILE.location} • Remote Worldwide</span>
+                <span>{PROFILE.location}</span>
               </div>
             </div>
           </div>
@@ -154,16 +154,12 @@ export default function ContactSection() {
               onSubmit={handleSubmit}
               aria-labelledby={headingId}
               noValidate
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+              className="space-y-3.5 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
             >
-              <div
-                id={statusId}
-                aria-live="polite"
-                className="mb-4"
-              >
+              <div id={statusId} aria-live="polite">
                 {statusMessage ? (
                   <div
-                    className={`flex items-start gap-2.5 rounded-xl border p-4 text-sm ${
+                    className={`flex items-start gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-medium ${
                       statusMessage.type === "success"
                         ? "border-emerald-200 bg-emerald-50 text-emerald-900"
                         : "border-rose-200 bg-rose-50 text-rose-900"
@@ -193,13 +189,13 @@ export default function ContactSection() {
                 />
               </div>
 
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="grid gap-3.5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-sm font-medium text-slate-800"
+                    className="block text-xs font-semibold text-slate-700"
                   >
-                    Your Name <span aria-hidden="true" className="text-rose-600">*</span>
+                    Name <span aria-hidden="true" className="text-rose-600">*</span>
                   </label>
                   <input
                     id="contact-name"
@@ -225,7 +221,7 @@ export default function ContactSection() {
                     }
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? "contact-name-error" : undefined}
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base text-slate-900 focus:border-teal-600"
+                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-teal-600"
                     placeholder="Jane Doe"
                   />
                   {errors.name ? (
@@ -238,9 +234,9 @@ export default function ContactSection() {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-sm font-medium text-slate-800"
+                    className="block text-xs font-semibold text-slate-700"
                   >
-                    Email Address <span aria-hidden="true" className="text-rose-600">*</span>
+                    Email <span aria-hidden="true" className="text-rose-600">*</span>
                   </label>
                   <input
                     id="contact-email"
@@ -268,7 +264,7 @@ export default function ContactSection() {
                     }
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? "contact-email-error" : undefined}
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base text-slate-900 focus:border-teal-600"
+                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-teal-600"
                     placeholder="you@example.com"
                   />
                   {errors.email ? (
@@ -279,10 +275,10 @@ export default function ContactSection() {
                 </div>
               </div>
 
-              <div className="mt-5">
+              <div>
                 <label
                   htmlFor="contact-subject"
-                  className="block text-sm font-medium text-slate-800"
+                  className="block text-xs font-semibold text-slate-700"
                 >
                   Subject <span aria-hidden="true" className="text-rose-600">*</span>
                 </label>
@@ -309,8 +305,8 @@ export default function ContactSection() {
                   }
                   aria-invalid={Boolean(errors.subject)}
                   aria-describedby={errors.subject ? "contact-subject-error" : undefined}
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base text-slate-900 focus:border-teal-600"
-                  placeholder="Engineering role, HealthTech project, or consultation"
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-teal-600"
+                  placeholder="How can we collaborate?"
                 />
                 {errors.subject ? (
                   <p id="contact-subject-error" className="mt-1 text-xs text-rose-600">
@@ -319,17 +315,17 @@ export default function ContactSection() {
                 ) : null}
               </div>
 
-              <div className="mt-5">
+              <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-sm font-medium text-slate-800"
+                  className="block text-xs font-semibold text-slate-700"
                 >
                   Message <span aria-hidden="true" className="text-rose-600">*</span>
                 </label>
                 <textarea
                   id="contact-message"
                   name="message"
-                  rows={5}
+                  rows={3}
                   required
                   value={message}
                   onChange={(e) => {
@@ -349,8 +345,8 @@ export default function ContactSection() {
                   }
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? "contact-message-error" : undefined}
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base text-slate-900 focus:border-teal-600"
-                  placeholder="Share context about your team, project, or timeline..."
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-teal-600"
+                  placeholder="Write your message..."
                 />
                 {errors.message ? (
                   <p id="contact-message-error" className="mt-1 text-xs text-rose-600">
@@ -359,14 +355,16 @@ export default function ContactSection() {
                 ) : null}
               </div>
 
-              <button
-                type="submit"
-                disabled={submitting}
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                <Send className="h-4 w-4" aria-hidden="true" />
-                <span>{submitting ? "Sending Inquiry..." : "Send Inquiry"}</span>
-              </button>
+              <div className="pt-1">
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  <Send className="h-4 w-4" aria-hidden="true" />
+                  <span>{submitting ? "Sending..." : "Send Message"}</span>
+                </button>
+              </div>
             </form>
           </div>
         </div>
