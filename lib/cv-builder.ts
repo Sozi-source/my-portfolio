@@ -113,6 +113,7 @@ export const CV_PRESETS: CVPresetMeta[] = [
         "bsc-degree",
         "kndi-license",
         "cyberiad-ai-llms",
+        "alx-backend",
         "alx-prodev",
         "avenue-cyber-security",
         "tveta-qms",
@@ -164,6 +165,7 @@ export const CV_PRESETS: CVPresetMeta[] = [
         "openhand",
       ],
       selectedCredentialIds: [
+        "alx-backend",
         "cyberiad-ai-llms",
         "alx-prodev",
         "alx-frontend",

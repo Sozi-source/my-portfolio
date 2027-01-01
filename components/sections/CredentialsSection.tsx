@@ -49,7 +49,7 @@ function groupCredentials(): CategorySectionDef[] {
     },
     {
       id: "cpd",
-      title: "Conferences & Clinical CPD",
+      title: "Conferences, Compliance & Clinical CPD",
       accentClass: "border-l-slate-700",
       items: CREDENTIALS.filter((c) => c.category === "cpd"),
     },
@@ -99,7 +99,7 @@ export default function CredentialsSection() {
           ? "Academic & License"
           : s.id === "tech"
           ? "Software, AI & Security"
-          : "Clinical CPD",
+          : "Compliance & CPD",
       count: s.items.length,
     })),
   ];

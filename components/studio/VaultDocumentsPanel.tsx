@@ -38,7 +38,7 @@ const CATEGORY_TABS = [
   { id: "professional", label: "Licenses" },
   { id: "pedagogy", label: "Pedagogy & QMS" },
   { id: "tech", label: "Tech & AI" },
-  { id: "cpd", label: "CPD & Conferences" },
+  { id: "cpd", label: "Compliance & CPD" },
   { id: "cv", label: "CV Archives" },
 ] as const;
 
