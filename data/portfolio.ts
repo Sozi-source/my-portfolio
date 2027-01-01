@@ -155,7 +155,7 @@ export const PROFILE: ProfileData = {
       detail: "Grew department enrollment from 50 to 200+ students",
     },
     {
-      value: "25+",
+      value: "27+",
       label: "Verified Credentials",
       detail: "Clinical licensure, degrees, pedagogy & software",
     },
@@ -351,16 +351,14 @@ export const EDUCATION: EducationItem[] = [
     grade: "In Progress (2026–2027 Cohort)",
     track: "academic",
     highlights: [
-      "Educational Leadership, Policy Analysis & Institutional Decision-Making",
-      "Curriculum Development, Learning Theories & Digital Instructional Design",
-      "Educational Psychology, History, Sociology & Philosophy of Education",
+      "Educational Leadership & Policy",
+      "Curriculum Development & Implementation",
+      "Pedagogy Skills & Classroom Practice",
     ],
     skills: [
-      "Educational Leadership",
-      "Curriculum Design",
-      "Instructional Multimedia",
-      "Educational Psychology",
-      "Education Policy",
+      "Leadership & Policy",
+      "Curriculum Development & Implementation",
+      "Pedagogy Skills",
     ],
   },
   {
@@ -590,7 +588,7 @@ export const CREDENTIALS: CredentialItem[] = [
   {
     id: "unesco-dc1",
     name: "Digital Competency 1 (DC1)",
-    issuer: "UNESCO IICBA • Pan African University (PAU)",
+    issuer: "UNESCO IICBA • Pan African University (PAU) • Castalia",
     date: "30 October 2026",
     category: "pedagogy",
     subtrack: "Digital Pedagogy",
@@ -605,7 +603,7 @@ export const CREDENTIALS: CredentialItem[] = [
   {
     id: "unesco-dc2",
     name: "Digital Competency 2 (DC2)",
-    issuer: "UNESCO IICBA • Pan African University (PAU)",
+    issuer: "UNESCO IICBA • Pan African University (PAU) • Castalia",
     date: "7 November 2026",
     category: "pedagogy",
     subtrack: "Digital Pedagogy",
@@ -619,7 +617,7 @@ export const CREDENTIALS: CredentialItem[] = [
   {
     id: "unesco-grp1",
     name: "Gender Responsive Pedagogy 1 (GRP1)",
-    issuer: "UNESCO IICBA • Pan African University (PAU)",
+    issuer: "UNESCO IICBA • Pan African University (PAU) • Castalia",
     date: "29 December 2026",
     category: "pedagogy",
     subtrack: "Inclusive Pedagogy",
@@ -633,7 +631,7 @@ export const CREDENTIALS: CredentialItem[] = [
   {
     id: "unesco-grp2",
     name: "Gender Responsive Pedagogy 2 (GRP2)",
-    issuer: "UNESCO IICBA • Pan African University (PAU)",
+    issuer: "UNESCO IICBA • Pan African University (PAU) • Castalia",
     date: "31 December 2026",
     category: "pedagogy",
     subtrack: "Inclusive Pedagogy",
@@ -647,7 +645,7 @@ export const CREDENTIALS: CredentialItem[] = [
   {
     id: "unesco-mhpss1",
     name: "Mental Health and Psychosocial Support 1 (MHPSS1)",
-    issuer: "UNESCO IICBA • Pan African University (PAU)",
+    issuer: "UNESCO IICBA • Pan African University (PAU) • Castalia",
     date: "23 December 2026",
     category: "pedagogy",
     subtrack: "Student Wellbeing",
@@ -662,7 +660,7 @@ export const CREDENTIALS: CredentialItem[] = [
   {
     id: "unesco-mhpss2",
     name: "Mental Health and Psychosocial Support 2 (MHPSS2)",
-    issuer: "UNESCO IICBA • Pan African University (PAU)",
+    issuer: "UNESCO IICBA • Pan African University (PAU) • Castalia",
     date: "24 December 2026",
     category: "pedagogy",
     subtrack: "Student Wellbeing",
@@ -676,7 +674,7 @@ export const CREDENTIALS: CredentialItem[] = [
   {
     id: "unesco-mhpss3",
     name: "Mental Health and Psychosocial Support 3 (MHPSS3)",
-    issuer: "UNESCO IICBA • Pan African University (PAU)",
+    issuer: "UNESCO IICBA • Pan African University (PAU) • Castalia",
     date: "25 December 2026",
     category: "pedagogy",
     subtrack: "Student Wellbeing",
@@ -690,7 +688,7 @@ export const CREDENTIALS: CredentialItem[] = [
   {
     id: "unesco-tpva",
     name: "Teachers Preventing Violence in Africa (TPVA)",
-    issuer: "UNESCO IICBA • Pan African University (PAU)",
+    issuer: "UNESCO IICBA • Pan African University (PAU) • Castalia",
     date: "27 December 2026",
     category: "pedagogy",
     subtrack: "Safe Schools & Peace",
@@ -705,7 +703,7 @@ export const CREDENTIALS: CredentialItem[] = [
   {
     id: "unesco-ltm",
     name: "Leadership & Team Management",
-    issuer: "UNESCO IICBA • Pan African University (PAU)",
+    issuer: "UNESCO IICBA • Pan African University (PAU) • Castalia",
     date: "31 December 2026",
     category: "pedagogy",
     subtrack: "Academic Leadership",
@@ -760,6 +758,34 @@ export const CREDENTIALS: CredentialItem[] = [
     skills: ["Instructional Design", "Digital Content", "E-Learning"],
     credentialId: "TVET/DIG/2021/09876",
     vaultDocId: "cert-tvet-digital",
+  },
+  {
+    id: "cyberiad-ai-llms",
+    name: "Introduction to AI and LLMs",
+    issuer: "Cyberiad Labs",
+    date: "9 October 2026",
+    category: "tech",
+    subtrack: "AI & LLMs",
+    track: "tech",
+    description:
+      "4-week intensive covering large language models, AI workflows, and applied prompting.",
+    skills: ["Large Language Models", "Applied AI", "Prompting"],
+    credentialId: "CYB-MMCHZC66V8JS",
+    featured: true,
+    vaultDocId: "cert-cyberiad-ai",
+  },
+  {
+    id: "avenue-cyber-security",
+    name: "Cyber Security Training",
+    issuer: "Avenue Healthcare",
+    date: "2025",
+    category: "tech",
+    subtrack: "Cybersecurity",
+    track: "tech",
+    description:
+      "Healthcare information security awareness, data protection, and threat prevention.",
+    skills: ["Cybersecurity", "Data Protection", "Security Awareness"],
+    vaultDocId: "cert-cyber-security",
   },
   {
     id: "alx-prodev",

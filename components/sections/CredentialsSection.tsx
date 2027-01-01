@@ -43,7 +43,7 @@ function groupCredentials(): CategorySectionDef[] {
     },
     {
       id: "tech",
-      title: "Software & Applied AI",
+      title: "Software, AI & Security",
       accentClass: "border-l-blue-600",
       items: CREDENTIALS.filter((c) => c.category === "tech"),
     },
@@ -98,7 +98,7 @@ export default function CredentialsSection() {
           : s.id === "academic-pro"
           ? "Academic & License"
           : s.id === "tech"
-          ? "Software & AI"
+          ? "Software, AI & Security"
           : "Clinical CPD",
       count: s.items.length,
     })),
@@ -162,14 +162,15 @@ export default function CredentialsSection() {
                   Sept 2026 – Present
                 </span>
                 <span className="font-medium text-slate-500">
-                  Open University of Kenya
+                  Open University of Kenya • Academic Program
                 </span>
               </div>
               <h3 className="mt-1.5 font-heading text-xl font-bold text-slate-900">
                 Postgraduate Diploma in Education (PGDE)
               </h3>
-              <p className="mt-0.5 text-xs font-medium text-slate-500">
-                School of Education • In Progress
+              <p className="mt-1 text-xs font-medium text-slate-600">
+                School of Education • Covers Leadership &amp; Policy, Curriculum
+                Development &amp; Implementation, and Pedagogy Skills
               </p>
             </div>
           </div>

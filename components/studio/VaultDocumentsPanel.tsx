@@ -36,7 +36,7 @@ const CATEGORY_TABS = [
   { id: "all", label: "All Files" },
   { id: "academic", label: "Academic" },
   { id: "professional", label: "Licenses" },
-  { id: "pedagogy", label: "Pedagogy & UNESCO" },
+  { id: "pedagogy", label: "Pedagogy & QMS" },
   { id: "tech", label: "Tech & AI" },
   { id: "cpd", label: "CPD & Conferences" },
   { id: "cv", label: "CV Archives" },
