@@ -24,17 +24,18 @@ export default function AboutSection() {
               Building practical tools for wellness, education &amp; everyday operations
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
-              I am a Clinical Nutritionist, TVET Educator, and Full-Stack Software
-              Developer focused on building digital products that improve healthcare
-              access, education, and organizational workflows. With over 9 years across
-              clinical hospital care and higher-education leadership, I bring firsthand
-              clinical and teaching insight to every application I design.
+              I am a full-stack software engineer with a background in human nutrition
+              and dietetics. I also bring over 9 years of experience as an educator in
+              TVET colleges, where I have grown from a trainer to Head of the
+              Nutrition Department.
             </p>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
-              That intersection of clinical nutrition and software engineering is where
-              ZuriHealth (mamaTOTO) was born, alongside digital portals for Kenyan
-              TVET colleges (Academic Planner, APA~MS Attachments, and BrightPath TVET
-              Hub) and everyday commerce platforms like TaniAfrika.
+              Working closely with the IT department to build software that enhances
+              academic processes and student learning led to key platforms including
+              Academic Planner, APA~MS Attachments, and BrightPath TVET Hub. Combining
+              that engineering experience with my nutrition background also inspired
+              ZuriHealth (mamaTOTO), alongside business platforms like TaniAfrika and
+              HEMS.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
