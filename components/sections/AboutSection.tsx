@@ -5,7 +5,7 @@ import { PROFILE } from "@/data/portfolio";
 import { PortraitGallery } from "./PortraitGallery";
 
 const HIGHLIGHTS = [
-  "Grew Imperial College's Nutrition Department from 50 to 200+ students while driving KNDI and CDACC accreditation standards.",
+  "Grew a Nutrition & Dietetics department from 50 to 200+ students while leading KNDI and CDACC accreditation compliance.",
   "Trained 700+ clinical nutrition students across classroom theory and Level 4 & 5 hospital rotations.",
   "Built Academic Planner, APA~MS Attachments, and BrightPath TVET Hub for TVET colleges alongside platforms like TaniAfrika.",
   "Created ZuriHealth (mamaTOTO) from my dual background in clinical nutrition and software to support mothers and health workers.",
@@ -28,15 +28,20 @@ export default function AboutSection() {
               About Wilfred
             </p>
             <h2 className="mt-2 font-heading text-3xl font-bold text-slate-900 sm:text-4xl">
-              At the intersection of healthcare, TVET education &amp; software
+              Building practical tools for wellness, education &amp; everyday operations
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
-              My career began in hospital nutrition care at Gatundu Level 5 Hospital
-              before expanding into TVET department leadership and full-stack software
-              engineering. Working across both worlds gives me practical dual expertise:
-              I understand clinical and academic operations firsthand, and I build
-              software to strengthen them. ZuriHealth (mamaTOTO) was born directly from
-              those two disciplines, pairing clinical nutrition with mobile technology.
+              I am a Clinical Nutritionist, TVET Educator, and Full-Stack Software
+              Developer focused on building digital products that improve healthcare
+              access, education, and organizational workflows. With over 9 years across
+              hospital care at Gatundu Level 5 Hospital and higher-education leadership,
+              I bring firsthand clinical and teaching insight to every application I
+              design.
+            </p>
+            <p className="mt-3 text-base leading-relaxed text-slate-600">
+              That intersection of clinical nutrition and software engineering is where
+              ZuriHealth (mamaTOTO) was born, alongside digital platforms for Kenyan
+              TVET colleges and everyday businesses.
             </p>
 
             <ul className="mt-6 space-y-3">
