@@ -172,18 +172,18 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
     type: "Full-time",
     track: "academic",
     summary:
-      "Lead departmental strategy, KNDI/CDACC accreditation, faculty mentoring, and digital learning adoption.",
+      "Lead departmental strategy, KNDI/CDACC accreditation, faculty mentoring, and blended learning quality.",
     highlights: [
       "Grew department enrollment by 300% (50 to 200+ students)",
       "Led Competency-Based Assessment (CBA) rollout & KNDI accreditation",
-      "Adopted an online learning portal and automated student letters",
+      "Expanded blended online learning delivery and clinical placement coordination",
     ],
     achievements: [
       "Provided strategic direction for departmental nutrition programs and 15+ faculty/staff members",
       "Led curriculum review and accreditation compliance aligned with KNDI and CDACC standards",
       "Implemented Competency-Based Assessment (CBA) across all nutrition cohorts",
       "Introduced a Learning Management System (LMS) for blended classroom and online delivery",
-      "Automated student attachment letters and official PDF documents",
+      "Strengthened student clinical attachment coordination and academic advising",
       "Grew departmental enrollment from 50 to over 200 students within two years",
     ],
     skills: [
@@ -192,7 +192,7 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
       "Curriculum Development",
       "Competency-Based Assessment",
       "Digital Learning (LMS)",
-      "Process Automation",
+      "Quality Assurance",
     ],
     metrics: [
       { label: "Student Growth", value: "300%", note: "50 → 200+ students" },
@@ -211,9 +211,9 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
     summary:
       "Design and launch web and mobile software for schools, healthcare, logistics, and group finance.",
     highlights: [
-      "Built school timetable, exam, and student attachment portals used by real institutions",
+      "Built timetabling, exam, and attachment portals tailored for Kenyan TVET colleges",
       "Launched marketplace and enterprise apps with M-Pesa & Paystack payments",
-      "Built the ZuriHealth (mamaTOTO) mobile companion for mothers and health workers",
+      "Created ZuriHealth (mamaTOTO) from clinical nutrition and mobile engineering expertise",
     ],
     achievements: [
       "Designed and launched multi-role web platforms for timetabling, exams, attachment supervision, and enterprise accounting",
@@ -398,9 +398,9 @@ export const PROJECTS: ProjectItem[] = [
     title: "Academic Planner",
     category: "EdTech",
     track: "academic",
-    tagline: "All-in-one college timetabling, exams & student portal",
+    tagline: "All-in-one TVET college timetabling, exams & student portal",
     description:
-      "Helps colleges schedule classes without clashes, track KNEC exam bookings, and connect admins, lecturers, and students in one portal.",
+      "Helps TVET colleges schedule classes without clashes, track KNEC exam bookings, and connect admins, lecturers, and students in one portal.",
     architectureNotes: [
       "Automatically builds clash-free timetables across rooms, classes, and lecturers",
       "Handles exam question banks, KNEC registration tracking, and missing-marks follow-up",
@@ -417,9 +417,9 @@ export const PROJECTS: ProjectItem[] = [
     title: "APA~MS Attachments",
     category: "EdTech",
     track: "academic",
-    tagline: "Digital student industrial & hospital attachment management",
+    tagline: "Digital student industrial & hospital attachment portal for TVET colleges",
     description:
-      "Replaces paper attachment paperwork with instant QR-verified letters, hospital placement tracking, and mobile trainer grading.",
+      "Replaces paper attachment workflows in TVET colleges with instant QR-verified letters, placement tracking, and mobile trainer grading.",
     architectureNotes: [
       "Issues official placement and introduction letters with built-in QR verification codes",
       "Lets field trainers look up assigned students and submit assessment scores from a phone",
@@ -476,7 +476,7 @@ export const PROJECTS: ProjectItem[] = [
     track: "healthtech",
     tagline: "Bilingual child growth, vaccine & nutrition mobile app",
     description:
-      "Guides Kenyan mothers and health workers in English and Kiswahili with WHO growth charts, Kenya vaccine reminders, and meal ideas.",
+      "Born from combining clinical nutrition practice with mobile engineering, guiding Kenyan mothers and health workers in English and Kiswahili with WHO growth charts, vaccine reminders, and meal plans.",
     architectureNotes: [
       "Tracks child growth against WHO standards and sends reminders for all 23 Kenya KEPI vaccines",
       "Suggests practical Kenyan family meals and answers maternal questions in English or Kiswahili",
