@@ -723,6 +723,22 @@ export const CREDENTIALS: CredentialItem[] = [
     vaultDocId: "ped-ltm",
   },
   {
+    id: "tveta-qms",
+    name: "TVETA Internal Quality Assurance (QMS) Workshop",
+    issuer: "Technical and Vocational Education and Training Authority (TVETA)",
+    date: "Sep – Oct 2026",
+    category: "pedagogy",
+    subtrack: "Quality Management (QMS)",
+    courseCode: "QMS / IQA",
+    track: "academic",
+    description:
+      "TVETA workshop on Internal Quality Assurance policy, quality audits, QAF standards, and TVET quality indicators.",
+    skills: ["Quality Management (QMS)", "Quality Audits", "IQA Policy"],
+    credentialId: "TVETA/OR/1563/2026",
+    featured: true,
+    vaultDocId: "ped-tveta-qms",
+  },
+  {
     id: "tvet-cba",
     name: "Trainer of Trainers — Competency-Based Assessment (CBA)",
     issuer: "TVET / CDACC",
@@ -937,6 +953,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "Psychosocial Support (MHPSS)",
       "Safe Schools & Violence Prevention",
       "Team Management & Mentorship",
+      "Quality Management (QMS & Audits)",
     ],
   },
 ];

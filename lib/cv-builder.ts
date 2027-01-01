@@ -113,6 +113,7 @@ export const CV_PRESETS: CVPresetMeta[] = [
         "bsc-degree",
         "kndi-license",
         "alx-prodev",
+        "tveta-qms",
         "unesco-dc1",
         "unesco-ltm",
         "tvet-cba",
@@ -240,6 +241,7 @@ export const CV_PRESETS: CVPresetMeta[] = [
       selectedProjectIds: [],
       selectedCredentialIds: [
         "bsc-degree",
+        "tveta-qms",
         "tvet-cba",
         "tvet-digital",
         "unesco-dc1",

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   Award,
@@ -30,9 +30,9 @@ function groupCredentials(): CategorySectionDef[] {
   return [
     {
       id: "pedagogy",
-      title: "Pedagogy, Teacher Leadership & Student Wellbeing",
+      title: "Pedagogy, Teacher Leadership & Quality Assurance",
       subtitle:
-        "UNESCO IICBA & Pan African University (PAU) educator certifications supporting PGDE practice, plus TVET/CDACC credentials.",
+        "UNESCO IICBA & Pan African University (PAU) certifications, TVETA QMS/IQA, and TVET/CDACC credentials.",
       accentClass: "border-l-amber-600",
       items: CREDENTIALS.filter((c) => c.category === "pedagogy"),
     },
@@ -51,9 +51,9 @@ function groupCredentials(): CategorySectionDef[] {
     },
     {
       id: "tech",
-      title: "Software Engineering & Applied AI",
+      title: "Software & Applied AI",
       subtitle:
-        "Full-stack frontend, React/Next.js, TypeScript, and AI engineering credentials.",
+        "Web engineering, React/Next.js, TypeScript, and applied AI credentials.",
       accentClass: "border-l-blue-600",
       items: CREDENTIALS.filter((c) => c.category === "tech"),
     },
@@ -85,6 +85,17 @@ export default function CredentialsSection() {
   const [filter, setFilter] = useState<CredFilter>("all");
   const [previewItem, setPreviewItem] = useState<CredentialItem | null>(null);
 
+  useEffect(() => {
+    if (!previewItem) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && ["p", "s"].includes(e.key.toLowerCase())) {
+        e.preventDefault();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [previewItem]);
+
   const sections = groupCredentials();
   const visibleSections =
     filter === "all" ? sections : sections.filter((s) => s.id === filter);
@@ -95,11 +106,11 @@ export default function CredentialsSection() {
       id: s.id,
       label:
         s.id === "pedagogy"
-          ? "Pedagogy & UNESCO"
+          ? "Pedagogy & QMS"
           : s.id === "academic-pro"
           ? "Academic & License"
           : s.id === "tech"
-          ? "Engineering & AI"
+          ? "Software & AI"
           : "Clinical CPD",
       count: s.items.length,
     })),
@@ -114,14 +125,14 @@ export default function CredentialsSection() {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
-              Categorized Qualifications
+              Verified Qualifications
             </p>
             <h2 className="mt-2 font-heading text-3xl font-bold text-slate-900 sm:text-4xl">
-              Licenses, Pedagogy &amp; Engineering Credentials
+              Licenses, Pedagogy &amp; Technical Credentials
             </h2>
             <p className="mt-2 text-base text-slate-600">
-              Organized across academic licensure, UNESCO IICBA educator pedagogy,
-              full-stack engineering, and clinical CPD. Original files are locked in the{" "}
+              Employers and partners can inspect every certificate clearly inside the
+              in-app viewer below. Downloads and printing are restricted to the{" "}
               <Link href="/studio" className="font-semibold text-teal-700 underline">
                 Owner Vault
               </Link>
@@ -178,7 +189,7 @@ export default function CredentialsSection() {
                 <p className="mt-1 text-sm text-slate-600">
                   Specializing in educational leadership &amp; policy, curriculum
                   development, multimedia instructional design, and psychological
-                  foundations—reinforced by 9 UNESCO IICBA &amp; PAU certifications.
+                  foundations—supported by UNESCO IICBA, PAU, and TVETA QMS certifications.
                 </p>
               </div>
             </div>
@@ -189,9 +200,7 @@ export default function CredentialsSection() {
         <div className="mt-10 space-y-12">
           {visibleSections.map((section) => (
             <div key={section.id} className="space-y-5">
-              <div
-                className={`border-l-4 ${section.accentClass} pl-4`}
-              >
+              <div className={`border-l-4 ${section.accentClass} pl-4`}>
                 <div className="flex items-center gap-2">
                   <CategoryIcon id={section.id} />
                   <h3 className="font-heading text-2xl font-bold text-slate-900">
@@ -206,12 +215,12 @@ export default function CredentialsSection() {
 
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {section.items.map((cred) => {
-                  const isUnescoCanvas = !cred.previewImagePath;
+                  const hasBadgeCode = Boolean(cred.courseCode);
                   return (
                     <article
                       key={cred.id}
                       className={`flex flex-col justify-between rounded-2xl border bg-white p-5 shadow-2xs transition-all hover:-translate-y-0.5 hover:shadow-md ${
-                        isUnescoCanvas
+                        hasBadgeCode
                           ? "border-[#d8c89e]/80 bg-gradient-to-b from-[#fffdf8] to-white"
                           : "border-slate-200"
                       }`}
@@ -221,7 +230,7 @@ export default function CredentialsSection() {
                           <div className="flex items-center gap-2">
                             <span
                               className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${
-                                isUnescoCanvas
+                                hasBadgeCode
                                   ? "bg-[#0f3d66] text-white"
                                   : "bg-teal-50 text-teal-700"
                               }`}
@@ -279,7 +288,7 @@ export default function CredentialsSection() {
                             className="h-3.5 w-3.5 text-teal-600"
                             aria-hidden="true"
                           />
-                          Protected Original
+                          View-Only Preview
                         </span>
                         <button
                           type="button"
@@ -287,9 +296,7 @@ export default function CredentialsSection() {
                           className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800"
                         >
                           <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>
-                            {isUnescoCanvas ? "Certificate Canvas" : "Watermarked Preview"}
-                          </span>
+                          <span>View Certificate</span>
                         </button>
                       </div>
                     </article>
@@ -304,32 +311,41 @@ export default function CredentialsSection() {
       <ModalDialog
         open={previewItem !== null}
         onClose={() => setPreviewItem(null)}
-        title={previewItem?.name ?? "Credential Preview"}
+        title={previewItem?.name ?? "Certificate Preview"}
         subtitle={
           previewItem ? `${previewItem.issuer} • ${previewItem.date}` : undefined
         }
-        maxWidthClass="max-w-3xl"
+        maxWidthClass="max-w-4xl"
       >
         {previewItem ? (
           <div className="space-y-4">
-            <div className="flex items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-900">
+            <div className="no-print-credential flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs text-slate-700">
               <span className="inline-flex items-center gap-2 font-medium">
-                <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                Protected preview canvas. Original files are locked in the Owner Vault.
+                <Lock className="h-3.5 w-3.5 shrink-0 text-teal-700" aria-hidden="true" />
+                In-app employer preview — downloading and printing are disabled.
               </span>
               <Link
                 href="/studio"
-                className="shrink-0 font-semibold underline hover:text-amber-950"
+                className="shrink-0 font-semibold text-teal-700 underline hover:text-teal-900"
               >
-                Owner Sign-In
+                Owner Vault
               </Link>
             </div>
 
-            <CredentialCanvas credential={previewItem} />
+            <div className="print-only-credential-notice">
+              Printing is disabled for public credential previews. Please contact Wilfred
+              Osozi (osoziw@gmail.com) to request verified copies.
+            </div>
 
-            <p className="text-sm text-slate-600">{previewItem.description}</p>
+            <div className="no-print-credential">
+              <CredentialCanvas credential={previewItem} />
+            </div>
+
+            <p className="no-print-credential text-sm text-slate-600">
+              {previewItem.description}
+            </p>
             {previewItem.credentialId ? (
-              <p className="font-mono text-xs text-slate-500">
+              <p className="no-print-credential font-mono text-xs text-slate-500">
                 Verification / Credential ID: {previewItem.credentialId}
               </p>
             ) : null}

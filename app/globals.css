@@ -82,13 +82,18 @@ dialog::backdrop {
   backdrop-filter: blur(4px);
 }
 
-/* Prevent user drag/selection on watermarked credential preview canvases */
+/* Prevent user drag/selection on protected credential preview canvases */
 .protected-preview {
   user-select: none;
+  -webkit-user-select: none;
   -webkit-user-drag: none;
 }
 
-/* Crisp A4 print stylesheet for CV Studio */
+.print-only-credential-notice {
+  display: none;
+}
+
+/* Crisp A4 print stylesheet for CV Studio & public credential print-guard */
 @media print {
   @page {
     size: A4;
@@ -100,8 +105,19 @@ dialog::backdrop {
     color: #0f172a !important;
   }
 
-  .no-print {
+  .no-print,
+  .no-print-credential {
     display: none !important;
+  }
+
+  .print-only-credential-notice {
+    display: block !important;
+    padding: 2rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.75rem;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #334155;
   }
 
   .print-sheet {

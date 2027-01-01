@@ -68,6 +68,17 @@ export const VAULT_DOCUMENTS: VaultDocumentMeta[] = [
     downloadName: "Wilfred-Osozi-KNDI-Pediatric-Nutrition.webp",
   },
   {
+    id: "ped-tveta-qms",
+    title: "TVETA Internal Quality Assurance (QMS) Workshop",
+    category: "pedagogy",
+    issuer: "Technical and Vocational Education and Training Authority (TVETA)",
+    date: "Sep – Oct 2026",
+    credentialId: "TVETA/OR/1563/2026",
+    relativePath: "pedagogy/tveta-qms-training.pdf",
+    mimeType: "application/pdf",
+    downloadName: "Wilfred-Osozi-TVETA-QMS-Internal-Quality-Assurance.pdf",
+  },
+  {
     id: "cert-cbet",
     title: "Trainer of Trainers — Competency-Based Assessment (CBA)",
     category: "pedagogy",

@@ -1,8 +1,7 @@
 "use client";
 
-import React from "react";
-import Image from "next/image";
-import { Award, ShieldCheck } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { Loader2 } from "lucide-react";
 import { CredentialItem } from "@/data/portfolio";
 
 interface CredentialCanvasProps {
@@ -10,98 +9,169 @@ interface CredentialCanvasProps {
 }
 
 export function CredentialCanvas({ credential }: CredentialCanvasProps) {
-  if (credential.previewImagePath) {
-    return (
-      <div
-        className="protected-preview overflow-hidden rounded-xl border border-slate-200 bg-slate-100 p-2"
-        onContextMenu={(e) => e.preventDefault()}
-      >
-        <Image
-          src={credential.previewImagePath}
-          alt={`Watermarked preview of ${credential.name}`}
-          width={720}
-          height={540}
-          draggable={false}
-          className="mx-auto max-h-[60vh] w-auto rounded-lg object-contain shadow-xs"
-        />
-      </div>
-    );
-  }
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [errorText, setErrorText] = useState<string>("");
 
-  // Custom editorial Certificate Canvas for protected PDF credentials (e.g., UNESCO IICBA / PAU)
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    let cancelled = false;
+
+    const renderDocument = async () => {
+      if (!credential.vaultDocId) {
+        if (!cancelled) {
+          setStatus("error");
+          setErrorText("Document preview is not configured.");
+        }
+        return;
+      }
+
+      setStatus("loading");
+      setErrorText("");
+      container.replaceChildren();
+
+      try {
+        const res = await fetch(
+          `/api/credentials/preview/${credential.vaultDocId}`,
+          {
+            headers: { "X-Portfolio-Viewer": "1" },
+            cache: "no-store",
+          }
+        );
+
+        if (!res.ok) {
+          throw new Error(`Unable to load certificate (${res.status}).`);
+        }
+
+        const contentType = res.headers.get("content-type") || "";
+        const blob = await res.blob();
+        if (cancelled) return;
+
+        if (contentType.includes("pdf")) {
+          const pdfjs = await import("pdfjs-dist");
+          pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+
+          const data = new Uint8Array(await blob.arrayBuffer());
+          const loadingTask = pdfjs.getDocument({ data });
+          const pdf = await loadingTask.promise;
+
+          if (cancelled) {
+            await loadingTask.destroy();
+            return;
+          }
+
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          for (let pageNum = 1; pageNum <= pdf.numPages; pageNum += 1) {
+            const page = await pdf.getPage(pageNum);
+            if (cancelled) break;
+
+            const baseViewport = page.getViewport({ scale: 1 });
+            const targetCssWidth = Math.min(820, container.clientWidth || 780);
+            const scale = (targetCssWidth / baseViewport.width) * dpr;
+            const viewport = page.getViewport({ scale });
+
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.floor(viewport.width);
+            canvas.height = Math.floor(viewport.height);
+            canvas.style.width = "100%";
+            canvas.style.height = "auto";
+            canvas.className =
+              "pointer-events-none select-none rounded-lg bg-white shadow-xs";
+            canvas.setAttribute(
+              "aria-label",
+              `${credential.name} page ${pageNum}`
+            );
+
+            await page.render({
+              canvas,
+              viewport,
+              intent: "display",
+            }).promise;
+
+            if (!cancelled) {
+              container.appendChild(canvas);
+            }
+          }
+
+          await pdf.cleanup();
+          await loadingTask.destroy();
+        } else {
+          const bitmap = await createImageBitmap(blob);
+          if (cancelled) {
+            bitmap.close();
+            return;
+          }
+
+          const canvas = document.createElement("canvas");
+          canvas.width = bitmap.width;
+          canvas.height = bitmap.height;
+          canvas.style.width = "100%";
+          canvas.style.height = "auto";
+          canvas.className =
+            "pointer-events-none select-none rounded-lg bg-white shadow-xs mx-auto max-h-[65vh] object-contain";
+          canvas.setAttribute("aria-label", credential.name);
+
+          const ctx = canvas.getContext("2d");
+          if (!ctx) {
+            bitmap.close();
+            throw new Error("Canvas rendering context unavailable.");
+          }
+          ctx.drawImage(bitmap, 0, 0);
+          bitmap.close();
+
+          if (!cancelled) {
+            container.appendChild(canvas);
+          }
+        }
+
+        if (!cancelled) {
+          setStatus("ready");
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setStatus("error");
+          setErrorText(
+            err instanceof Error ? err.message : "Unable to render certificate."
+          );
+        }
+      }
+    };
+
+    void renderDocument();
+
+    return () => {
+      cancelled = true;
+      container.replaceChildren();
+    };
+  }, [credential.id, credential.name, credential.vaultDocId]);
+
   return (
     <div
-      className="protected-preview relative overflow-hidden rounded-xl border-2 border-[#b59a5b]/70 bg-gradient-to-br from-[#fffdf7] via-white to-[#f8fafc] p-3 shadow-inner sm:p-5"
+      className="protected-preview relative overflow-hidden rounded-xl border border-slate-200 bg-slate-100 p-3"
       onContextMenu={(e) => e.preventDefault()}
+      onDragStart={(e) => e.preventDefault()}
     >
-      {/* Inner double-rule frame */}
-      <div className="relative rounded-lg border border-[#b59a5b]/50 px-5 py-7 sm:px-9 sm:py-9">
-        {/* Translucent diagonal watermark */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
-        >
-          <span className="-rotate-18 select-none text-center font-heading text-xl font-bold tracking-[0.25em] text-slate-900/[0.06] sm:text-3xl">
-            PROTECTED CREDENTIAL • PREVIEW CANVAS
-          </span>
+      {status === "loading" ? (
+        <div className="flex min-h-[260px] flex-col items-center justify-center gap-2 text-xs font-medium text-slate-500">
+          <Loader2 className="h-5 w-5 animate-spin text-teal-600" aria-hidden="true" />
+          <span>Rendering clear view-only certificate...</span>
         </div>
+      ) : null}
 
-        {/* Institutional Header */}
-        <div className="relative flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-4">
-          <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#0f3d66] text-white shadow-xs">
-              <Award className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#0f3d66]">
-                UNESCO IICBA • Pan African University
-              </p>
-              <p className="text-[10.5px] font-medium text-slate-500">
-                Supported by the People of Japan &amp; Castalia
-              </p>
-            </div>
-          </div>
-
-          {credential.courseCode ? (
-            <span className="rounded-full border border-[#b59a5b]/60 bg-[#fdf8ea] px-3 py-1 font-mono text-xs font-bold text-[#7a6024]">
-              {credential.courseCode}
-            </span>
-          ) : null}
+      {status === "error" ? (
+        <div className="rounded-lg border border-rose-200 bg-rose-50 p-4 text-center text-xs text-rose-700">
+          {errorText}
         </div>
+      ) : null}
 
-        {/* Certificate Body */}
-        <div className="relative py-7 text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
-            Certificate of Achievement
-          </p>
-          <h2 className="mt-2 font-heading text-2xl font-bold text-slate-900 sm:text-3xl">
-            Wilfred Osozi
-          </h2>
-          <p className="mt-1.5 text-xs text-slate-500">
-            has successfully completed the capacity-building course
-          </p>
-
-          <div className="mx-auto mt-5 max-w-lg rounded-xl border border-slate-200/90 bg-white/85 px-5 py-4 shadow-2xs">
-            <div className="text-base font-bold text-slate-900 sm:text-lg">
-              {credential.name}
-            </div>
-            <div className="mt-1 text-xs font-semibold text-teal-700">
-              Completed: {credential.date}
-            </div>
-          </div>
-        </div>
-
-        {/* Footer Seal */}
-        <div className="relative flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 pt-4 text-[11px] text-slate-500">
-          <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
-            <ShieldCheck className="h-4 w-4 text-teal-600" aria-hidden="true" />
-            <span>{credential.subtrack ?? "Educator Capacity Building"}</span>
-          </span>
-          <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-            Original PDF Locked in Vault
-          </span>
-        </div>
-      </div>
+      <div
+        ref={containerRef}
+        className={`flex flex-col items-center gap-3 ${
+          status === "ready" ? "" : "hidden"
+        }`}
+      />
     </div>
   );
 }
