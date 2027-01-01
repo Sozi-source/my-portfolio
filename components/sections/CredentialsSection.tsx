@@ -18,7 +18,6 @@ type CredFilter = "all" | "academic-pro" | "pedagogy" | "tech" | "cpd";
 interface CategorySectionDef {
   id: Exclude<CredFilter, "all">;
   title: string;
-  subtitle: string;
   accentClass: string;
   items: CredentialItem[];
 }
@@ -28,16 +27,12 @@ function groupCredentials(): CategorySectionDef[] {
     {
       id: "pedagogy",
       title: "Pedagogy, Leadership & Quality Assurance",
-      subtitle:
-        "UNESCO IICBA & Pan African University courses, TVETA QMS, and TVET/CDACC training.",
       accentClass: "border-l-amber-600",
       items: CREDENTIALS.filter((c) => c.category === "pedagogy"),
     },
     {
       id: "academic-pro",
       title: "Academic Degrees & Clinical Licensure",
-      subtitle:
-        "University qualifications, national KNDI licensure, and clinical specialization.",
       accentClass: "border-l-teal-600",
       items: CREDENTIALS.filter(
         (c) =>
@@ -49,15 +44,12 @@ function groupCredentials(): CategorySectionDef[] {
     {
       id: "tech",
       title: "Software & Applied AI",
-      subtitle: "Web engineering, React/Next.js, TypeScript, and AI foundations.",
       accentClass: "border-l-blue-600",
       items: CREDENTIALS.filter((c) => c.category === "tech"),
     },
     {
       id: "cpd",
       title: "Conferences & Clinical CPD",
-      subtitle:
-        "Regional health congresses, nutrition workshops, and statutory law updates.",
       accentClass: "border-l-slate-700",
       items: CREDENTIALS.filter((c) => c.category === "cpd"),
     },
@@ -176,9 +168,8 @@ export default function CredentialsSection() {
               <h3 className="mt-1.5 font-heading text-xl font-bold text-slate-900">
                 Postgraduate Diploma in Education (PGDE)
               </h3>
-              <p className="mt-1 text-sm text-slate-600">
-                Educational leadership &amp; policy, curriculum design, digital
-                instructional media, and educational psychology.
+              <p className="mt-0.5 text-xs font-medium text-slate-500">
+                School of Education • In Progress
               </p>
             </div>
           </div>
@@ -195,7 +186,6 @@ export default function CredentialsSection() {
                     {section.title}
                   </h3>
                 </div>
-                <p className="mt-1 text-sm text-slate-600">{section.subtitle}</p>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

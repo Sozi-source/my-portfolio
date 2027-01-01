@@ -157,7 +157,7 @@ export const PROFILE: ProfileData = {
     {
       value: "25+",
       label: "Verified Credentials",
-      detail: "KNDI, BSc, PGDE (OUK), UNESCO IICBA, TVET & ALX",
+      detail: "Clinical licensure, degrees, pedagogy & software",
     },
   ],
 };
