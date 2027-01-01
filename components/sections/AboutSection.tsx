@@ -1,15 +1,8 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { PortraitGallery } from "./PortraitGallery";
-
-const HIGHLIGHTS = [
-  "Grew a Nutrition & Dietetics department from 50 to 200+ students while leading KNDI and CDACC accreditation compliance.",
-  "Trained 700+ clinical nutrition students across classroom theory and Level 4 & 5 hospital rotations.",
-  "Built Academic Planner, APA~MS Attachments, and BrightPath TVET Hub for TVET colleges alongside platforms like TaniAfrika.",
-  "Created ZuriHealth (mamaTOTO) from my dual background in clinical nutrition and software to support mothers and health workers.",
-];
 
 export default function AboutSection() {
   return (
@@ -37,26 +30,12 @@ export default function AboutSection() {
               clinical hospital care and higher-education leadership, I bring firsthand
               clinical and teaching insight to every application I design.
             </p>
-            <p className="mt-3 text-base leading-relaxed text-slate-600">
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
               That intersection of clinical nutrition and software engineering is where
-              ZuriHealth (mamaTOTO) was born, alongside digital platforms for Kenyan
-              TVET colleges and everyday businesses.
+              ZuriHealth (mamaTOTO) was born, alongside digital portals for Kenyan
+              TVET colleges (Academic Planner, APA~MS Attachments, and BrightPath TVET
+              Hub) and everyday commerce platforms like TaniAfrika.
             </p>
-
-            <ul className="mt-6 space-y-3">
-              {HIGHLIGHTS.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-3 text-sm leading-relaxed text-slate-700"
-                >
-                  <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-teal-600"
-                    aria-hidden="true"
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
 
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
