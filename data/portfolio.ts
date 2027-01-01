@@ -232,7 +232,7 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
       "AI Assistants",
     ],
     metrics: [
-      { label: "Live Platforms", value: "7", note: "Web & Mobile" },
+      { label: "Live Platforms", value: "6", note: "Web & Mobile" },
       { label: "Core Focus", value: "Real Ops", note: "Schools, Health & Finance" },
       { label: "Payments", value: "M-Pesa", note: "Plus Paystack" },
     ],
@@ -505,23 +505,6 @@ export const PROJECTS: ProjectItem[] = [
     scale: "Multi-Business • Automated SMS & Ledgers",
     liveUrl: "https://hems.clarix-apps.workers.dev",
     githubUrl: "https://github.com/Sozi-source/hems",
-  },
-  {
-    id: "openhand",
-    title: "Openhand (BomaPay)",
-    category: "FinTech & ERP",
-    track: "tech",
-    tagline: "Transparent group welfare, harambee & chama contributions",
-    description:
-      "Replaces messy spreadsheets and screenshots with a clear, auditable contribution record for families, chamas, and community drives.",
-    architectureNotes: [
-      "Keeps a tamper-proof record of every member contribution and payout",
-      "Gives organizers simple privacy controls to publish verified group totals",
-      "Designed for Kenyan family welfare, medical funds, weddings, and community projects",
-    ],
-    tags: ["Group Funds", "Audit Trail", "Next.js", "PostgreSQL"],
-    scale: "Community Finance • Verified Group Records",
-    githubUrl: "https://github.com/Sozi-source/boma",
   },
 ];
 

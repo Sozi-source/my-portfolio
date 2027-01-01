@@ -162,7 +162,6 @@ export const CV_PRESETS: CVPresetMeta[] = [
         "taniafrika",
         "zurihealth",
         "hems",
-        "openhand",
       ],
       selectedCredentialIds: [
         "alx-backend",
